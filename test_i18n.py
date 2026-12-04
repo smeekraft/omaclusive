@@ -75,7 +75,36 @@ def main():
             for text, datei in index.items():
                 if not os.path.isfile(os.path.join(ordner, datei)):
                     raise SystemExit("Aufnahme fehlt: %s/%s" % (lang, datei))
+    keine_spendenlinks()
     print("I18N_OK", len(en), "Texte")
+
+
+def keine_spendenlinks():
+    """Kein Spenden-Link im Baum. Die Nadeln stehen zerlegt, damit diese Datei sich nicht selbst trifft."""
+    nadeln = (
+        "pay" + "pal.com",
+        "ko-fi" + ".com",
+        "pat" + "reon.com",
+        "buymeacoffee" + ".com",
+        "github.com/" + "sponsors",
+        "liberapay" + ".com",
+        "opencollective" + ".com",
+    )
+    endungen = {".py", ".js", ".html", ".md", ".json", ".yml", ".sh", ".svg", ".lua", ".qml"}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        if ".git" in dirnames:
+            dirnames.remove(".git")
+        for name in filenames:
+            if os.path.splitext(name)[1].lower() not in endungen:
+                continue
+            pfad = os.path.join(dirpath, name)
+            try:
+                text = open(pfad, encoding="utf-8").read().lower()
+            except (OSError, UnicodeDecodeError):
+                continue
+            for nadel in nadeln:
+                if nadel in text:
+                    raise SystemExit("Spenden-Link: %s in %s" % (nadel, os.path.relpath(pfad, ROOT)))
 
 
 if __name__ == "__main__":

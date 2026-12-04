@@ -1,0 +1,30 @@
+name: pruefen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Chrome, ffmpeg, mpv
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg mpv
+          curl -fsSL -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y /tmp/chrome.deb
+          # Der Runner lässt die Chrome-Sandbox nicht zu. Die Tests nehmen $CHROME.
+          printf '%s\n' '#!/bin/sh' 'exec google-chrome-stable --no-sandbox --disable-setuid-sandbox "$@"' > "$RUNNER_TEMP/chrome-ci"
+          chmod +x "$RUNNER_TEMP/chrome-ci"
+          "$RUNNER_TEMP/chrome-ci" --headless=new --disable-gpu --no-first-run --dump-dom about:blank >/dev/null
+      - name: Suite
+        env:
+          CHROME: ${{ runner.temp }}/chrome-ci
+        run: ./pruefen.sh
