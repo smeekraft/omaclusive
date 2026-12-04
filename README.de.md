@@ -363,35 +363,12 @@ Ziel ist eine eigene Kopie, Menüname Omaclusive.
 ## Prüfen
 
 ```bash
-node test_pfad.js
-node --check app.js
-python3 test_ton.py
-python3 test_farbe.py
-python3 test_sprache.py
-python3 test_hilferuf.py
-python3 test_praxis.py
-python3 test_i18n.py
-python3 test_stimmen.py                           # Sprach- und Stimmwahl
-python3 test_bildstil.py
-python3 test_tempo.py
-python3 test_ansage.py
-python3 test_audio.py
-node test_i18n.js
-python3 test_modi.py                               # Modi, Pfad-Speicher, Editor-API
-python3 test_sitzung.py                            # Sitzungsgeheimnis, Herkunft, keine GET-Aktionen
-python3 test_kein_cookie.py                        # kein Geheimnis im Cookie, Herkunft mit Port, Einmal-Start, Review-Funde
-node --experimental-websocket test_sitzung_browser.js  # echtes Chromium: ein anderer 127.0.0.1-Port bekommt nichts (HTTP und WebSocket)
-python3 test_eingabe_kanal.py                      # Eingabekanal nur mit Geheimnis, Starter-Beweis, nichts Privates ausgeliefert
-node --experimental-websocket test_editor.js    # Browser-Test des Editors
-python3 test_pflege.py                            # Erinnerungen und Aufgaben
-python3 test_fernsehen.py                         # Fernsehen: Sender, ruhiger mpv-Aufruf, Knöpfe in mpv
-node --experimental-websocket test_eingabe.js   # Browser-Test mit Tastatur und Maus (braucht ffmpeg für die Film-Tests)
+./pruefen.sh
 ```
 
-`test_bild.js` prüft die Seite in einem Browser ohne Fenster. Dafür muss der lokale Server auf einem freien Port laufen
-(`PORT=8799 python3 server.py`), und es braucht eine `config.json`. Der Selbsttest der Seite läuft auf Deutsch.
-Aufruf: `PORT=8799 node --experimental-websocket test_bild.js`. `test_eingabe.js` startet Server und Chrome selbst, drückt Pfeiltasten und klickt mit linker und
-rechter Maustaste (Einrichtung und App, Ein- und Zwei-Knopf, Deutsch und Englisch). Es legt kurz eine `config.json` an und löscht sie danach.
+Das Skript ist die Liste. Eine vorhandene `config.json` wird beiseitegelegt und danach zurückgelegt.
+Die Browser-Prüfungen brauchen Chromium oder Chrome. Ohne `ffmpeg` kann `test_eingabe.js` seine Filmdateien nicht bauen. Ohne `mpv` lässt `test_fernsehen.py` den echten Player aus.
+`test_bild.js` steht nicht im Skript. Es startet den Server selbst und überschreibt `screenshots/p2-start.png`, `screenshots/p2-bilder.png` und `screenshots/p2-steuern.png`.
 
 ## Lizenz und Verhalten
 

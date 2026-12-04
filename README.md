@@ -360,35 +360,12 @@ The target is its own copy, menu name Omaclusive.
 ## Checks
 
 ```bash
-node test_pfad.js
-node --check app.js
-python3 test_ton.py
-python3 test_farbe.py
-python3 test_sprache.py
-python3 test_hilferuf.py
-python3 test_praxis.py
-python3 test_i18n.py
-python3 test_stimmen.py                           # language and voice choice
-python3 test_bildstil.py
-python3 test_tempo.py
-python3 test_ansage.py
-python3 test_audio.py
-node test_i18n.js
-python3 test_modi.py                               # modes, path store, editor API
-python3 test_sitzung.py                            # session secret, origin checks, no GET actions
-python3 test_eingabe_kanal.py                      # input channel only with the secret, launcher proof, nothing private served
-python3 test_kein_cookie.py                        # no secret in cookies, exact origin and port, one-time start, review findings
-node --experimental-websocket test_sitzung_browser.js  # real Chromium: another 127.0.0.1 port gets nothing (HTTP and WebSocket)
-node --experimental-websocket test_editor.js    # browser test of the editor
-python3 test_pflege.py                            # reminders and tasks
-python3 test_fernsehen.py                         # TV: channels, calm mpv call, buttons inside mpv
-node --experimental-websocket test_eingabe.js   # browser test with keyboard and mouse (needs ffmpeg for the film tests)
+./pruefen.sh
 ```
 
-`test_bild.js` checks the page in a headless browser. It needs the local server running on a free port
-(`PORT=8799 python3 server.py`) and a `config.json`. The page self-test runs in German.
-Run it as `PORT=8799 node --experimental-websocket test_bild.js`. `test_eingabe.js` starts the server and Chrome itself, presses arrow keys and clicks with the left and
-right mouse button (setup and app, one and two buttons, German and English). It briefly creates a `config.json` and deletes it afterwards.
+That script is the list. It sets an existing `config.json` aside and puts it back.
+The browser checks need Chromium or Chrome. Without `ffmpeg`, `test_eingabe.js` cannot build its film files. Without `mpv`, `test_fernsehen.py` skips the live player part.
+`test_bild.js` stays outside the script. It starts its own server and overwrites `screenshots/p2-start.png`, `screenshots/p2-bilder.png` and `screenshots/p2-steuern.png`.
 
 ## License and conduct
 

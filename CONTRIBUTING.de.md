@@ -12,33 +12,13 @@ Für Englisch legst du daneben `plugin.en.json` mit gleicher Form an (nur die Te
 
 ## Tests
 
-Vor einem Pull Request bitte laufen lassen:
+Vor einem Pull Request:
 
 ```bash
-node test_pfad.js
-node --check app.js
-python3 test_ton.py
-python3 test_farbe.py
-python3 test_sprache.py
-python3 test_hilferuf.py
-python3 test_praxis.py
-python3 test_i18n.py
-python3 test_bildstil.py
-python3 test_tempo.py
-python3 test_ansage.py
-python3 test_audio.py
-node test_i18n.js
-python3 test_modi.py
-python3 test_sitzung.py
-python3 test_eingabe_kanal.py
-node --experimental-websocket test_eingabe.js
-node --experimental-websocket test_editor.js
+./pruefen.sh
 ```
 
-Die Tests brauchen eine `config.json`. Für einen Lauf reicht `cp config.example.json config.json`
-mit `"einrichtung": {"fertig": true}` und `"autostart": false`. Die Datei steht in `.gitignore`.
-`test_modi.py`, `test_eingabe.js` und `test_editor.js` legen selbst eine vorübergehende `config.json` an und löschen sie wieder. Lösche deine vorher.
-`test_modi.py` und `test_editor.js` schreiben außerdem in ein Wegwerf-Heimverzeichnis, nie in deines.
+Dieselbe Datei läuft in CI (`.github/workflows/pruefen.yml`). Eine vorhandene `config.json` wird beiseitegelegt und danach zurückgelegt.
 
 ## Sprachen
 
@@ -54,7 +34,7 @@ Jeder sichtbare oder gesprochene Text muss auf Deutsch und Englisch da sein.
 
 ## Wortwahl
 
-Keine medizinischen Begriffe, keine Diagnosen, keine Therapie-Sprache, kein Spenden-Link.
+Keine medizinischen Begriffe, keine Diagnosen, keine Therapie-Sprache.
 Der Hilferuf ist kein Notruf-Ersatz. Das bitte so lassen.
 
 ## Datenschutz in Issues
